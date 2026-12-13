@@ -1,3 +1,10 @@
+lwext4-1.1.4
+============
+* Handle an inode whose extra-isize leaves room for the xattr header but not
+  its required end marker. Such in-inode xattrs are now treated as unavailable,
+  so setting an attribute uses an external xattr block instead of dereferencing
+  an empty search context.
+
 lwext4-1.1.1
 ============
 * fix misaligned block group descriptors on read-write filesystem operations

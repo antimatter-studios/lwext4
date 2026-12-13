@@ -35,6 +35,7 @@ on every pull request, so the bug stays fixed. They are gzipped (`gzip -9
 | `226-bg-descriptor-unaligned.gz` | fuzz_rwx | #226: a group descriptor at an unaligned byte offset was accessed through naturally aligned integer fields, triggering undefined behavior during block allocation |
 | `228-fwrite-append-size-wrap.gz` | fuzz_rw | #228: appending to a file with a damaged size made ext4_fwrite write beyond the supplied buffer |
 | `230-journal-tag-block-zero.gz` | fuzz_rw | #230: a journal tag for block 0 of a filesystem with 1 KiB blocks was replayed as the block holding the superblock, whose copy from offset 1024 started at the end of the buffer (`jbd_replay_block_tags`, heap-buffer-overflow) |
+| `233-xattr-ibody-extra-isize-boundary.gz` | fuzz_rw | #233: an inode's `i_extra_isize` left room for an in-inode xattr header but not its required end marker; setting an xattr retried an invalid search and dereferenced its NULL first entry (`ext4_xattr_set_entry`, UBSan) |
 | `mount-before-2026-10-04-ce41bd70.gz` | fuzz_mount | found on 2026-10-01 by the harness before it was in the repository; fixed on main by 2026-10-04 (not bisected) |
 
 Some crashes need the state an earlier input left behind and do not
