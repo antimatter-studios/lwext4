@@ -589,7 +589,8 @@ static size_t ext4_xattr_extra_isize(struct ext4_inode_ref *inode_ref)
 
 	if (extra_isize % 4 ||
 	    EXT4_GOOD_OLD_INODE_SIZE + extra_isize +
-		    sizeof(struct ext4_xattr_ibody_header) > inode_size)
+		    sizeof(struct ext4_xattr_ibody_header) + sizeof(uint32_t) >
+		    inode_size)
 		return 0;
 	return extra_isize;
 }
@@ -1603,7 +1604,9 @@ int ext4_xattr_set(struct ext4_inode_ref *inode_ref, uint8_t name_index,
 	ret = ext4_xattr_ibody_find_entry(inode_ref, &ibody_finder);
 	if (ret != EOK) {
 		ext4_xattr_ibody_initialize(inode_ref);
-		ext4_xattr_ibody_find_entry(inode_ref, &ibody_finder);
+		ret = ext4_xattr_ibody_find_entry(inode_ref, &ibody_finder);
+		if (ret != EOK)
+			goto out;
 	}
 
 	if (ibody_finder.s.not_found) {
